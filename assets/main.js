@@ -550,6 +550,26 @@
     requestAnimationFrame(() => requestAnimationFrame(() => startPre()));
   }
 
+
+  /* WhatsApp intent: the floating button opens a chat that already says what the visitor was looking at */
+  {
+    const wa = $("#wa");
+    if (wa) {
+      const base = "https://wa.me/917984430672?text=";
+      const msg = {
+        hero: "Hi Orbit Studio, I'd like to start a project.",
+        about: "Hi Orbit Studio, I read about you and would like to talk.",
+        services: "Hi Orbit Studio, I'd like to know more about your website, automation and marketing services.",
+        work: "Hi Orbit Studio, I saw your work and want something similar for my brand.",
+        contact: "Hi Orbit Studio, I'd like a free 30-minute strategy call."
+      };
+      const set = (k) => { wa.href = base + encodeURIComponent(msg[k]); };
+      set("hero");
+      [["#hero", "hero"], ["#about", "about"], ["#services", "services"], ["#work", "work"], ["#contact", "contact"]].forEach(([sel, k]) => {
+        const el = $(sel); if (el) ScrollTrigger.create({ trigger: el, start: "top 60%", end: "bottom 60%", onToggle: (s) => s.isActive && set(k) });
+      });
+    }
+  }
   /* ---------- boot: load first, init, then run the preloader ---------- */
   // start as soon as fonts are ready (never wait on every image or video); hard cap keeps slow networks moving
   const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
