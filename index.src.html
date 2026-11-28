@@ -16,30 +16,21 @@
 <meta property="og:description" content="AI-powered studio shipping premium websites, automation that runs itself, and performance marketing built to compound.">
 <meta property="og:image" content="https://orbitstudio.co.in/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://orbitstudio.co.in/og-image.png">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/hero.css?v=3">
+<link rel="stylesheet" href="assets/mobile.css?v=5">
 </head>
 <body class="is-loading">
 
 <!-- preloader -->
-<div class="pre" id="pre" aria-hidden="true">
-  <video id="pvid" muted playsinline preload="none" poster="assets/preloader-poster.jpg"><source src="assets/preloader.mp4" type="video/mp4"></video>
-  <span class="bn">Orbit Studio®</span>
-  <div class="stage">
-    <svg class="orb" viewBox="0 0 240 250" fill="none" aria-hidden="true">
-      <defs><mask id="pm"><rect width="120" height="120" fill="#fff"/><path d="M14 98C40 96 72 70 88 24" stroke="#000" stroke-width="20" stroke-linecap="round"/><circle cx="90" cy="18" r="19" fill="#000"/></mask></defs>
-      <ellipse id="pGuide" cx="120" cy="125" rx="108" ry="34" transform="rotate(-24 120 125)" stroke="rgba(246,242,234,.32)" stroke-dasharray="2 7" pathLength="1" style="stroke-dashoffset:1"/>
-      <g id="pBack"><circle class="sb" r="5.2" fill="#D2A14F" opacity="0"/><circle class="sb" r="4.7" fill="#D2A14F" opacity="0"/><circle class="sb" r="4.2" fill="#D2A14F" opacity="0"/><circle class="sb" r="3.7" fill="#D2A14F" opacity="0"/><circle class="sb" r="3.2" fill="#D2A14F" opacity="0"/><circle class="sb" r="2.7" fill="#D2A14F" opacity="0"/><circle class="sb" r="2.2" fill="#D2A14F" opacity="0"/></g>
-      <g transform="translate(42 42) scale(1.3)">
-        <g mask="url(#pm)"><circle id="pRing" cx="58" cy="64" r="43" stroke="#F6F2EA" stroke-width="15" pathLength="1" stroke-dasharray="1.012 2" stroke-dashoffset="1.012" transform="rotate(-90 58 64)"/></g>
-        <path id="pArc" d="M14 98C40 96 72 70 88 24" stroke="#D2A14F" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-        <circle id="pNode" cx="90" cy="18" r="11.5" fill="#D2A14F"/>
-      </g>
-      <g id="pFront"><circle class="sf" r="7.2" fill="#E3B461" opacity="0"/><circle class="sf" r="6.5" fill="#E3B461" opacity="0"/><circle class="sf" r="5.8" fill="#E3B461" opacity="0"/><circle class="sf" r="5.1" fill="#E3B461" opacity="0"/><circle class="sf" r="4.4" fill="#E3B461" opacity="0"/><circle class="sf" r="3.7" fill="#E3B461" opacity="0"/><circle class="sf" r="3.0" fill="#E3B461" opacity="0"/></g>
-    </svg>
-  </div>
-  <span class="cnt" id="cnt">000</span>
-  <span class="nm">Build. Automate. Scale.</span>
-  <i class="pbar" id="pbar"></i>
+<div class="pre pl5" id="pre" data-custom aria-hidden="true">
+  <i class="pl5-bg"></i>
+  <svg class="pl5e-trail" aria-hidden="true"><path class="pl5e-glow" pathLength="1"/><path class="pl5e-line" pathLength="1"/></svg>
+  <svg class="pl5-sys" viewBox="-104 -104 208 208" aria-hidden="true">
+    <circle class="pl5-r" r="64.29" pathLength="1"/><circle class="pl5-r" r="82.14" pathLength="1"/><circle class="pl5-r" r="100" pathLength="1"/>
+    <circle class="pl5-planet" r="27"/>
+    <g class="pl5-spin"><circle class="pl5-node" cx="0" cy="-100" r="4.5"/></g>
+  </svg>
 </div>
 
 <div class="grain" aria-hidden="true"></div>
@@ -98,7 +89,6 @@
 <main id="top" tabindex="-1">
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="svc" data-fade><span>01. Editorial websites</span><span>02. AI automation</span><span>03. Performance marketing</span></div>
   <div class="stage">
     <div class="orbit" id="orbit" aria-hidden="true">
       <div class="globe"><canvas id="globeCv"></canvas></div>
@@ -116,20 +106,21 @@
         <div class="rh" style="--start-angle:75deg;--sz:calc(var(--it)*.36);animation:orbit-ccw 16s linear infinite"><span class="nd"></span></div>
       </div>
     </div>
-    <h1 class="sr">Orbit Studio: we build, automate, and scale ambitious digital brands.</h1>
-    <div class="tagline" id="tagline" aria-hidden="true">build. automate. scale.</div>
-    <div class="word" id="word" aria-hidden="true"><span class="wl"><span id="wchars">orbit</span><sup data-fade>studio®</sup></span></div>
-    <div class="lower">
-      <div class="c1" data-fade>Surat, IN<small id="clock">IST</small></div>
-      <div class="c2" data-fade>
-        <p>An AI-powered studio shipping editorial websites, marketing that runs itself, and growth loops engineered to compound.</p>
-        <a class="btn" href="#contact" data-cursor-hover>Start a project <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 0v14M0 7h14"/></svg></a>
-      </div>
-      <div class="c3" data-fade>
-        <div class="avs" aria-hidden="true"><b>PR</b><b>MA</b><b>EC</b><b>120+</b></div>
-        <div class="rate"><svg class="stars" width="65" height="11" viewBox="0 0 65 11" aria-hidden="true"><path transform="translate(0 0)" d="M5.5 0l1.6 3.6 3.9.4-2.9 2.6.8 3.9-3.4-2-3.4 2 .8-3.9L0 4l3.9-.4z"/><path transform="translate(13 0)" d="M5.5 0l1.6 3.6 3.9.4-2.9 2.6.8 3.9-3.4-2-3.4 2 .8-3.9L0 4l3.9-.4z"/><path transform="translate(26 0)" d="M5.5 0l1.6 3.6 3.9.4-2.9 2.6.8 3.9-3.4-2-3.4 2 .8-3.9L0 4l3.9-.4z"/><path transform="translate(39 0)" d="M5.5 0l1.6 3.6 3.9.4-2.9 2.6.8 3.9-3.4-2-3.4 2 .8-3.9L0 4l3.9-.4z"/><path transform="translate(52 0)" d="M5.5 0l1.6 3.6 3.9.4-2.9 2.6.8 3.9-3.4-2-3.4 2 .8-3.9L0 4l3.9-.4z"/></svg>96% client retention<small>120+ sites shipped</small></div>
-      </div>
+    <div class="hx5 hx-top">
+      <span class="hx-lab" data-fade><b>[OS&reg;</b> / One connected system <b>]</b></span>
+      <h1 class="hx-h" data-fade>More than a website. <em>A growth system.</em></h1>
+      <p class="hx-p" data-fade>We design high-performing websites, automate the follow-up and run the marketing that turns visitors into customers.</p>
+      <div class="hx-cta" data-fade><a class="btn" href="#contact" data-cursor-hover>Start a project <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 0v14M0 7h14"/></svg></a><a class="hx-link" href="portfolio/" data-cursor-hover>See the work <span aria-hidden="true">&rarr;</span></a></div>
     </div>
+    <div class="hx5-arc" id="hx5arc" aria-hidden="true">
+      <svg><path pathLength="1000"/></svg>
+      <span class="hx5-blink"></span><span class="hx5-dot"></span><span class="hx5-mline"></span><span class="hx5-mdot"></span>
+      <div class="hx5-node" data-n="3" data-f=".86"><i></i><span>03<b>Scale</b></span></div>
+      <div class="hx5-node" data-n="2" data-f=".6"><i></i><span>02<b>Automate</b></span></div>
+      <div class="hx5-node" data-n="1" data-f=".3"><i></i><span>01<b>Build</b></span></div>
+    </div>
+    <div class="hx5-foot hx-facts" data-fade><span class="hx-place">Surat, IN <small id="clock">IST</small></span><span>23 brands in orbit</span><span>7 in jewellery</span><span>Since 2024</span></div>
+    <div class="tagline hx-off" id="tagline" aria-hidden="true">build. automate. scale.</div><div class="word hx-off" id="word" aria-hidden="true"><span class="wl"><span id="wchars">orbit</span></span></div>
   </div>
 </section>
 
@@ -194,7 +185,7 @@
     <div class="fexp">
       <div class="tile"><span class="label" data-fade><span class="tag">[</span><span>Expertise</span><span class="tag">]</span></span><div class="big" data-count="3"></div><p data-rv="text">Disciplines, one studio</p><div class="tags" data-rv="fade"><span class="chip">Build</span><span class="chip">Automate</span><span class="chip">Scale</span></div></div>
       <div class="tile"><span class="label" data-fade><span class="tag">[</span><span>Since</span><span class="tag">]</span></span><div class="big" data-count="2024"></div><p data-rv="text">Studio founded in Surat</p></div>
-      <div class="tile"><span class="label" data-fade><span class="tag">[</span><span>Portfolio</span><span class="tag">]</span></span><div class="big" data-count="5"></div><p data-rv="text">Brands in orbit</p></div>
+      <div class="tile"><span class="label" data-fade><span class="tag">[</span><span>Portfolio</span><span class="tag">]</span></span><div class="big" data-count="23"></div><p data-rv="text">Brands in orbit</p></div>
     </div>
   </div>
 </section>
@@ -263,7 +254,7 @@
     <a class="wcard" href="https://www.ncdindia.in/" target="_blank" rel="noopener" data-wcard><span class="wimg"><img src="assets/work/ncdindia.jpg" alt="National Council of Design website" width="960" height="675" loading="lazy" decoding="async"></span>
       <span class="wmeta"><span class="wn"><span class="wi">05</span>National Council of Design</span><span class="wt">Design education</span><span class="wd">Education and certification site for interior designers, with programs and certificate verification.</span><span class="wtags"><span class="chip">Education</span><span class="chip">Certification</span></span></span></a>
    </div>
-   <div class="wcta"><a class="btn-gold" href="portfolio/" data-cursor-hover>View all projects <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p>See all 20 projects in the full portfolio.</p></div>
+   <div class="wcta"><a class="btn-gold" href="portfolio/" data-cursor-hover>View all projects <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p>See all 21 projects in the full portfolio.</p></div>
   </div>
   <div class="wrap index-list">
     <div class="ihd"><span class="label"><span class="tag">[OS®</span><span>/ All projects</span><span class="tag">]</span></span><a class="link" href="#contact" data-cursor-hover>Start yours</a></div>
@@ -351,6 +342,7 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/main.js"></script>
+<script src="assets/hero.js?v=3"></script>
+<script src="assets/main.js?v=6"></script>
 </body>
 </html>

@@ -156,7 +156,13 @@
      .to($("#fcta"), { yPercent: 0, duration: 1.1 }, 1.0)
      .to("#wa", { scale: 1, opacity: 1, duration: 0.9, ease: "back.out(1.7)", clearProps: "transform" }, 1.3);
   };
-  if (RM) { $("#pre").remove(); gsap.ticker.lagSmoothing(0); startIntro(); }
+  // the 12s failsafe may already have removed the loader (slow device, throttled tab): then just run the intro
+  if (RM || !$("#pre")) { const p = $("#pre"); if (p) p.remove(); gsap.ticker.lagSmoothing(0); startIntro(); }
+  // a page can supply its own loader (window.osPreloader + <div id="pre" data-custom>); it calls done() to start the intro and finish() to remove itself
+  else if ($("#pre").hasAttribute("data-custom") && typeof window.osPreloader === "function") {
+    const pre = $("#pre");
+    startPre = () => { window.scrollTo(0, 0); window.osPreloader({ pre, done: startIntro, finish: () => { pre.remove(); gsap.ticker.lagSmoothing(0); } }); };
+  }
   else {
     const pre = $("#pre"), vid = $("#pvid"), cnt = $("#cnt"), pbar = $("#pbar");
     const seen = false; // the full preloader plays on every load and refresh
@@ -538,6 +544,27 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden) reset(); });
   }
 
+  /* ---------- touch and phones: scroll-driven states that stand in for hover (styles in mobile.css) ---------- */
+  const PHONE = matchMedia("(max-width:900px)").matches;
+  if (PHONE || !fine) {
+    $$("[data-wcard]").forEach((c) => ScrollTrigger.create({ trigger: c, start: "top 55%", end: "bottom 55%", toggleClass: { targets: c, className: "is-live" } }));
+    $$("#index .irow").forEach((r) => ScrollTrigger.create({ trigger: r, start: "top 55%", end: "bottom 55%", toggleClass: { targets: r, className: "is-live" } }));
+  }
+  if (PHONE) {
+    // each project row gets its own small preview (desktop shows it as the floating cursor thumbnail instead)
+    $$("#index .irow").forEach((r) => {
+      if (!r.dataset.thumb || $(".mthumb", r)) return;
+      const s = document.createElement("span"), im = new Image();
+      s.className = "mthumb"; s.setAttribute("aria-hidden", "true");
+      im.src = r.dataset.thumb; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+      s.appendChild(im); r.appendChild(s);
+    });
+    // process steps: the step in the middle of the screen fills navy (the desktop slider follows the mouse instead)
+    const steps = $$("#sgrid .cell");
+    steps.forEach((c) => c.classList.remove("is-on"));
+    steps.forEach((c) => ScrollTrigger.create({ trigger: c, start: "top 55%", end: "bottom 55%", toggleClass: { targets: c, className: "is-on" } }));
+  }
+
   /* magnetic buttons */
   if (fine && !RM) $$(".btn,.fixed-cta,.totop").forEach((b) => {
     const mx = gsap.quickTo(b, "x", { duration: 0.5, ease: "power3" }), my = gsap.quickTo(b, "y", { duration: 0.5, ease: "power3" });
@@ -549,7 +576,6 @@
     // start the preloader on a fresh clock only after all heavy setup is done
     requestAnimationFrame(() => requestAnimationFrame(() => startPre()));
   }
-
 
   /* WhatsApp intent: the floating button opens a chat that already says what the visitor was looking at */
   {
@@ -577,6 +603,6 @@
   const boot = () => { if (booted) return; booted = true; requestAnimationFrame(initPage); };
   Promise.race([fonts, new Promise((r) => setTimeout(r, 1500))]).then(boot);
   // failsafe: if anything in the intro stalls, never leave a visitor on the loader
-  setTimeout(() => { const pre = document.getElementById("pre"); if (pre && document.body.classList.contains("is-loading")) { pre.remove(); document.body.classList.remove("is-loading"); if (lenis) lenis.start(); gsap.ticker.lagSmoothing(0); gsap.set([".hero *", "#nav", "#fcta", "#wa", "#orbit"], { clearProps: "all" }); } }, 12000);
+  setTimeout(() => { const pre = document.getElementById("pre"); if (pre && document.body.classList.contains("is-loading")) { pre.remove(); document.body.classList.remove("is-loading"); if (lenis) lenis.start(); gsap.ticker.lagSmoothing(0); gsap.set(["#hero [data-fade]", "#wchars .ch", "#nav", "#fcta", "#wa", "#orbit"], { clearProps: "transform,opacity,filter" }); gsap.set("#tagline", { clipPath: "inset(-45% -8% -45% -12%)" }); } }, 12000);
   addEventListener("load", () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, { once: true });
 })();
