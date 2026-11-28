@@ -64,3 +64,15 @@
 @media (prefers-reduced-motion:reduce){
   .wcard.is-live .wimg img,.irow.is-live .t,.irow .mthumb{transform:none!important}
 }
+
+/* phones: section headings with an inline grid-column (Process, Kind words) were pushed into a phantom 2nd column and ran off screen */
+@media (max-width:900px){
+  .steps .hd>div,.tm .hd>div{grid-column:auto!important}
+  .steps .hd>div+div,.tm .hd>div+div{margin-top:18px}
+}
+/* touch: small text links get a 44px-tall tap area without changing the layout */
+@media (hover:none){
+  .link{display:inline-block;padding-top:12px;padding-bottom:12px;margin-top:-12px;margin-bottom:-9px}
+  .link::after{bottom:9px}
+  .foot .cols a{display:inline-block;padding-block:12px;margin-block:-12px}
+}
