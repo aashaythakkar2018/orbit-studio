@@ -12,7 +12,8 @@
     path.setAttribute('d',d); dot.style.offsetPath="path('"+d+"')";
     var g=R*2.5; blink.style.width=blink.style.height=g+'px'; blink.style.left=(ox-g/2)+'px'; blink.style.top=(oy-g/2)+'px';
     var L=path.getTotalLength();
-    nodes.forEach(function(n){var pt=path.getPointAtLength(L*(+n.dataset.f));n.style.left=pt.x+'px';n.style.top=pt.y+'px'});
+    var sm=innerWidth<=900,fm={'1':.2,'2':.47,'3':.7};
+    nodes.forEach(function(n){var pt=path.getPointAtLength(L*(sm?fm[n.dataset.n]:+n.dataset.f));n.style.left=pt.x+'px';n.style.top=pt.y+'px'});
   }
   layout(); addEventListener('load',layout); var rt; addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(layout,120)});
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){box.classList.toggle('paused',!es[0].isIntersecting)}).observe(box);

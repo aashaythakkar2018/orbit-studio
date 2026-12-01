@@ -193,7 +193,7 @@
 
   /* hero orbit — particle globe ported from orbitstudio.co.in (rings + icons are pure CSS, see .orbit in style.css) */
   {
-    const box = $("#orbit"), globe = makeGlobe($("#globeCv"), SMALL ? 520 : 1200);
+    const box = $("#orbit"), globe = makeGlobe($("#globeCv"), SMALL ? 900 : 1200);
     if (!RM) {
       let vis = true;
       new IntersectionObserver((en) => { vis = en[0].isIntersecting; }).observe($("#hero"));
@@ -448,7 +448,7 @@
      Its satellite and the dotted planet keep moving for as long as the menu is open, and pause when it is closed. */
   const menu = $("#menu"), burger = $("#burger");
   let menuTl, menuOpen = false;
-  const msat = makeSat($$("#mBack .mb"), $$("#mFront .mf"), 1), mglobe = makeGlobe($("#mGlobe"), SMALL ? 460 : 1000);
+  const msat = makeSat($$("#mBack .mb"), $$("#mFront .mf"), 1), mglobe = makeGlobe($("#mGlobe"), SMALL ? 800 : 1000);
   if (!RM) gsap.ticker.add((_, dt) => { if (!menuOpen) return; msat.sat.a += 1.1 * (dt / 1000); msat.place(); mglobe.step(dt); });
   const setInert = (on) => $$("main,.foot,.nav,.fixed-cta,.wa,.skip").forEach((el) => (el.inert = on));
   const openMenu = () => {
