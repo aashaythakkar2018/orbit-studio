@@ -2,7 +2,10 @@
   // a refresh must never restore a mid-page scroll position underneath the preloader
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.scrollTo(0, 0);
-  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The brand animations (loader, orbit, trajectory, reveals) always play, including on iPhones with Reduce Motion on.
+  // CALM (the system Reduce Motion setting) only switches off the heavy motion: smooth-scroll inertia and scroll parallax.
+  const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const RM = false;
   const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
   const SMALL = matchMedia("(max-width:900px)").matches || !fine; // phones and tablets: lighter preloader, lighter particles, no video
   const $ = (s, r = document) => r.querySelector(s);
@@ -14,7 +17,7 @@
 
   /* ---------- smooth scroll ---------- */
   let lenis = null;
-  if (!RM) {
+  if (!CALM) {
     lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95 });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -204,7 +207,7 @@
   }
 
   /* hero scroll motion */
-  if (!RM) {
+  if (!CALM) {
 
     gsap.to("#orbit", { yPercent: 8, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
     gsap.to(word, { yPercent: 14, opacity: 0.4, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
@@ -603,6 +606,20 @@
   const boot = () => { if (booted) return; booted = true; requestAnimationFrame(initPage); };
   Promise.race([fonts, new Promise((r) => setTimeout(r, 1500))]).then(boot);
   // failsafe: if anything in the intro stalls, never leave a visitor on the loader
-  setTimeout(() => { const pre = document.getElementById("pre"); if (pre && document.body.classList.contains("is-loading")) { pre.remove(); document.body.classList.remove("is-loading"); if (lenis) lenis.start(); gsap.ticker.lagSmoothing(0); gsap.set(["#hero [data-fade]", "#wchars .ch", "#nav", "#fcta", "#wa", "#orbit"], { clearProps: "transform,opacity,filter" }); gsap.set("#tagline", { clipPath: "inset(-45% -8% -45% -12%)" }); } }, 12000);
+  // counts only time the page is on screen: an iPhone web app opened in the background must not skip its intro
+  { let shown = 0, last = performance.now();
+    const fs = setInterval(() => { const now = performance.now(); if (!document.hidden) shown += Math.min(now - last, 1000); last = now;
+      if (!document.getElementById("pre")) { clearInterval(fs); return; }
+      if (shown < 12000) return; clearInterval(fs); const pre = document.getElementById("pre"); if (pre && document.body.classList.contains("is-loading")) { pre.remove(); document.body.classList.remove("is-loading"); if (lenis) lenis.start(); gsap.ticker.lagSmoothing(0); gsap.set(["#hero [data-fade]", "#wchars .ch", "#nav", "#fcta", "#wa", "#orbit"], { clearProps: "transform,opacity,filter" }); gsap.set("#tagline", { clipPath: "inset(-45% -8% -45% -12%)" }); } }, 500); }
+  /* home-screen web app / backgrounded tab: iOS resumes the old page instead of reloading it, so the startup never replays.
+     Coming back after 2+ minutes while near the top reloads once, so the swoosh and the hero play again. */
+  { let hiddenAt = 0;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { hiddenAt = Date.now(); return; }
+      if (hiddenAt && Date.now() - hiddenAt > 120000 && scrollY < innerHeight * 0.5) { location.reload(); return; }
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+    addEventListener("pageshow", (e) => { if (e.persisted && window.ScrollTrigger) ScrollTrigger.refresh(); });
+  }
   addEventListener("load", () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, { once: true });
 })();

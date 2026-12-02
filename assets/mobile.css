@@ -61,9 +61,6 @@
   .menu .mring:has(.chip:active) .rh,.menu .mring:has(.chip:active) .cw{animation-play-state:paused!important}
 }
 
-@media (prefers-reduced-motion:reduce){
-  .wcard.is-live .wimg img,.irow.is-live .t,.irow .mthumb{transform:none!important}
-}
 
 /* phones: section headings with an inline grid-column (Process, Kind words) were pushed into a phantom 2nd column and ran off screen */
 @media (max-width:900px){

@@ -37,7 +37,6 @@
 .hx5-arc.paused *{animation-play-state:paused!important}
 .hx5-foot{position:absolute;left:var(--m);bottom:calc(var(--m) + 58px);z-index:3}
 .hx5-mline,.hx5-mdot{display:none!important}
-@media (prefers-reduced-motion:reduce){.hx5-arc path{animation:none;stroke-dashoffset:0}.hx5-dot,.hx5-blink,.hx5-mdot{display:none!important}.hx5-node{animation:none;opacity:1}}
 @media (max-width:900px){
   /* phones and tablets get the desktop composition, scaled: the orbit sits right, and the gold trajectory
      sweeps from bottom left through Build, Automate and Scale into it, with the same glide and planet blink */
