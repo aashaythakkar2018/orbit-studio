@@ -352,7 +352,7 @@ body.is-loading .grain{animation:none}
 .foot .bw .ch{display:inline-block;will-change:transform}
 .foot .bw .s{font-family:var(--accent);font-style:italic;font-weight:400;letter-spacing:-.02em;font-size:.92em;margin-left:.14em;-webkit-text-stroke-color:rgba(210,161,79,.7)}
 .foot .legal{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;padding:16px var(--m);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:rgba(246,242,234,.64);border-top:1px solid rgba(246,242,234,.1)}
-.foot .legal>*{padding-left:clamp(10px,1.5vw,24px)}.foot .legal .totop{justify-self:end;margin-right:0;padding-left:14px}
+.foot .legal>*{padding-left:clamp(10px,1.5vw,24px)}.foot .legal .lk{display:flex;flex-wrap:wrap;gap:6px 24px}.foot .legal .lk a{transition:color .3s}@media (hover:hover){.foot .legal .lk a:hover{color:var(--gold)}}.foot .legal .totop{justify-self:end;margin-right:0;padding-left:14px}
 .totop{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 14px;border:1px solid rgba(246,242,234,.28);border-radius:999px;color:var(--ivory);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:background .4s var(--ease),color .4s,border-color .4s}
 .totop svg{width:12px;height:12px;transition:transform .5s var(--ease)}
 @media (hover:hover){.totop:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}}@media (hover:hover){.totop:hover svg{transform:translateY(-3px)}}

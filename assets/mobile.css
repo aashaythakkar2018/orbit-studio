@@ -71,5 +71,5 @@
 @media (hover:none){
   .link{display:inline-block;padding-top:12px;padding-bottom:12px;margin-top:-12px;margin-bottom:-9px}
   .link::after{bottom:9px}
-  .foot .cols a{display:inline-block;padding-block:12px;margin-block:-12px}
+  .foot .cols a,.foot .legal .lk a{display:inline-block;padding-block:12px;margin-block:-12px}
 }
