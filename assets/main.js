@@ -70,7 +70,7 @@
   $$(".stmt").forEach((el) => splitWords(el, "chars"));
 
   /* ---------- ticker ---------- */
-  const caps = ["Editorial websites","AI automation","Performance marketing","Lifecycle CRM","Analytics engineering","Paid media","SEO systems","Motion & interaction","Design systems","Conversion optimization"];
+  const caps = ["Business dashboards","Custom software","AI automation","WhatsApp agents","E-commerce","Web development","Performance marketing","Meta & Google Ads","Conversion tracking","CRM systems"];
   const group = caps.map((c) => `<span>${c}</span><i></i>`).join("");
   $("#track").innerHTML = [0, 1].map(() => `<div class="item">${group}</div>`).join("");
 
@@ -316,7 +316,7 @@
       } });
       gsap.to(art.firstElementChild, { yPercent: -5, ease: "none", scrollTrigger: { trigger: art, start: "top bottom", end: "bottom top", scrub: true } });
     });
-    gsap.to("#sc", { rotation: 360, svgOrigin: "280 96", duration: 16, ease: "none", repeat: -1 });
+    if ($("#sc")) gsap.to("#sc", { rotation: 360, svgOrigin: "280 96", duration: 16, ease: "none", repeat: -1 });
 
     // work: calm grid, one gentle fade-up per card
     $$("[data-wcard]").forEach((c, i) => gsap.from(c, { y: 28, opacity: 0, duration: 1, ease: EASE, delay: (i % 2) * 0.08, scrollTrigger: { trigger: c, start: "top 90%", once: true }, clearProps: "opacity,transform" }));
@@ -355,7 +355,7 @@
       const probe = new Image();
       probe.onload = () => setPhoto(probe.src, false);
       probe.onerror = () => { try { const d = localStorage.getItem("orbit-founder"); if (d) setPhoto(d, true); } catch (e) {} };
-      probe.src = "assets/founder.jpg";
+      probe.src = "assets/founder.webp";
       const handle = (f) => {
         if (!f || !/^image\//.test(f.type)) return;
         const r = new FileReader();
@@ -480,6 +480,7 @@
 
   /* ---------- testimonials ---------- */
   const qs = $$(".q"), qn = $("#qn"), bar = $("#qbar");
+  if (qs.length) {
   let qi = 0, qTl, busy = false;
   const dur = 7;
   const autoplay = () => {
@@ -507,6 +508,7 @@
   qw.addEventListener("mouseenter", () => qTl && qTl.pause());
   qw.addEventListener("mouseleave", () => qTl && qTl.play());
   ScrollTrigger.create({ trigger: qw, start: "top 80%", once: true, onEnter: autoplay });
+  }
 
   /* ---------- cursor + hover thumbnails ----------
      Hover state is derived from what is actually under the pointer (elementFromPoint) on every

@@ -1,17 +1,20 @@
 # Orbit Studio
 
-> Orbit Studio is an AI-powered studio in Surat, India that builds websites, automates lead follow-up, and runs performance marketing for ambitious brands. Founded in 2024 by Aashay Thakkar.
+> Orbit Studio is a digital systems and AI development studio in Surat, India. It builds business dashboards, custom software, AI automation, e-commerce websites and performance marketing for growing brands in India and abroad. Founded in 2024 by Aashay Thakkar. Tagline: Build. Automate. Scale.
 
 ## Services
-- Editorial websites and e-commerce stores (Shopify and custom builds)
-- AI automation: lead capture, WhatsApp and email follow-ups, lifecycle CRM
-- Performance marketing: Meta and Google ads, SEO, analytics
+- [Business dashboards & custom software](https://orbitstudio.co.in/services/business-dashboards/): sales and inventory dashboards, order and B2B management, CRMs and client portals, internal tools, data integration
+- [AI systems & automation](https://orbitstudio.co.in/services/ai-systems/): WhatsApp and chat agents, lead qualification, workflow automation, email follow-ups, document processing, reporting bots
+- [E-commerce & web development](https://orbitstudio.co.in/services/web-development/): Shopify and custom online stores, brand websites, landing pages, mobile-first design, speed and SEO
+- [Performance marketing](https://orbitstudio.co.in/services/performance-marketing/): Meta Ads, Google Ads, Pixel and conversion tracking, creative testing, reporting
 
-## Contact
-- Website: https://orbitstudio.co.in/
+## Work
+- [Portfolio](https://orbitstudio.co.in/portfolio/): 22 live client websites across jewellery, fashion, lifestyle, food and business
+- Case studies: [Jankidass Jewels](https://orbitstudio.co.in/portfolio/jankidassjewels/), [ON-TIME MEALS](https://orbitstudio.co.in/portfolio/ontimemeals/), [Rhytara](https://orbitstudio.co.in/portfolio/rhytara/), [Kill Will India](https://orbitstudio.co.in/portfolio/killwillindia/), [MASAÉ](https://orbitstudio.co.in/portfolio/masae/), [Restro~Asia](https://orbitstudio.co.in/portfolio/restroasia/)
+
+## Studio
+- [About](https://orbitstudio.co.in/about/)
+- [Contact](https://orbitstudio.co.in/contact/): free 30-minute call
 - Email: support@orbitstudio.co.in
 - WhatsApp / phone: +91 79844 30672
 - Address: 202 Eco Commerz, GD Goenka Canal Road, Vesu, Surat 395007, India
-
-## Key pages
-- Home: https://orbitstudio.co.in/

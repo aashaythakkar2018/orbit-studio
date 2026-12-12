@@ -90,14 +90,30 @@
     var flag = function (name, bad) { var f = form.elements[name].closest(".fld"); f.classList.toggle("bad", bad); form.elements[name].setAttribute("aria-invalid", bad ? "true" : "false"); return bad; };
     var check = function () {
       var e = form.elements, bad = false;
-      var tests = { name: function (v) { return v.trim().length < 2; }, phone: function (v) { return !validPhone(v); }, email: function (v) { return !validEmail(v.trim()); }, service: function (v) { return !v; }, budget: function (v) { return !v; }, business: function (v) { return v.trim().length < 3; } };
-      Object.keys(tests).forEach(function (n) { if (e[n] && e[n].required) bad = flag(n, tests[n](e[n].value)) || bad; });   // only validate what this form asks for
+      var tests = { name: function (v) { return v.trim().length < 2; }, phone: function (v) { return !validPhone(v); }, email: function (v) { return !validEmail(v.trim()); }, service: function (v) { return !v; }, budget: function (v) { return !v; }, business: function (v) { return v.trim().length < 3; }, message: function (v) { return v.trim().length < 10; } };
+      Object.keys(tests).forEach(function (n) {   // validate required fields, plus an optional phone/email once it is filled in
+        if (!e[n] || !e[n].tagName) return;
+        if (e[n].required || ((n === "phone" || n === "email") && e[n].value.trim())) bad = flag(n, tests[n](e[n].value)) || bad;
+        else if (e[n].closest(".fld")) flag(n, false);
+      });
       return !bad;
     };
-    ["name", "phone", "email", "service", "budget", "business"].filter(function (n) { return form.elements[n] && form.elements[n].required; }).forEach(function (n) { form.elements[n].addEventListener("input", function () { if (form.elements[n].closest(".fld").classList.contains("bad")) check(); }); form.elements[n].addEventListener("blur", function () { if (form.elements[n].value) check(); }); });
+    ["name", "phone", "email", "service", "budget", "business", "message"].filter(function (n) { return form.elements[n] && form.elements[n].tagName; }).forEach(function (n) { form.elements[n].addEventListener("input", function () { if (form.elements[n].closest(".fld").classList.contains("bad")) check(); }); form.elements[n].addEventListener("blur", function () { if (form.elements[n].value) check(); }); });
 
+    // contact preference (contact page): WhatsApp or Call makes the number required; only WhatsApp opens WhatsApp
+    var prefs = $$("input[name=contact_pref]", form);
+    var prefOf = function () { var c = $("input[name=contact_pref]:checked", form); return c ? c.value : ""; };
+    var syncPref = function () {
+      var p = prefOf(), ph = form.elements.phone; if (!ph || !prefs.length) return;
+      ph.required = p === "WhatsApp" || p === "Call";
+      var opt = $("[data-opt]", ph.closest(".fld")); if (opt) opt.hidden = ph.required;
+      if (!ph.required && !ph.value.trim()) flag("phone", false);
+    };
+    prefs.forEach(function (r) { r.addEventListener("change", syncPref); }); syncPref();
+    var wantsWA = function () { return !prefs.length || prefOf() === "WhatsApp"; };
+    set("form_started", String(Date.now()));
     var waLink = function (d) {
-      var t = "Hi Orbit Studio, I'm " + d.name + ". I'd like a free " + (d.intent || "strategy call") + ".\nNeed: " + d.service + (d.budget ? "\nBudget: " + d.budget : "") + (d.website ? "\nBrand: " + d.website : "") + "\nMy WhatsApp: +" + normalisePhone(d.phone) + (d.email ? "\nEmail: " + d.email : "") + (d.message ? "\nMessage: " + d.message : "");
+      var t = "Hi Orbit Studio, I'm " + d.name + ". I'd like a free " + (d.intent || "strategy call") + ".\nNeed: " + d.service + (d.brand ? "\nCompany: " + d.brand : "") + (d.timeline ? "\nTimeline: " + d.timeline : "") + (d.budget ? "\nBudget: " + d.budget : "") + (d.website ? "\nBrand: " + d.website : "") + (d.phone ? "\nMy WhatsApp: +" + normalisePhone(d.phone) : "") + (d.email ? "\nEmail: " + d.email : "") + (d.message ? "\nMessage: " + d.message : "");
       return "https://wa.me/" + CONFIG.WHATSAPP + "?text=" + encodeURIComponent(t);
     };
     var waWin = null;
@@ -113,6 +129,7 @@
       card.scrollIntoView({ behavior: "smooth", block: "center" });
       try { sessionStorage.setItem("os_lead", "1"); } catch (e) {}
       // every lead is handed to WhatsApp (+91 79844 30672): reuse the window opened during the click, else try again, else the thanks button does it
+      if (!wantsWA()) { if (waWin && !waWin.closed) { try { waWin.close(); } catch (e) {} } waWin = null; return; }
       var url = waLink(d);
       if (waWin && !waWin.closed) { try { waWin.opener = null; waWin.location.href = url; } catch (e) { window.open(url, "_blank"); } }
       else { try { window.open(url, "_blank"); } catch (e) {} }
@@ -124,15 +141,15 @@
       if (busy) return;
       errBox.classList.remove("on");
       if (form.elements.company.value) { return; }                 // honeypot: bots fill it, people never see it
-      if (!check()) { var first = $(".fld.bad input, .fld.bad select", form); if (first) first.focus(); return; }
+      if (!check()) { var first = $(".fld.bad input, .fld.bad select, .fld.bad textarea", form); if (first) first.focus(); return; }
       set("submitted_at", new Date().toISOString());
       var d = {};
-      $$("input,select,textarea", form).forEach(function (el) { if (el.name && el.name !== "company") d[el.name] = el.value.trim(); });
+      $$("input,select,textarea", form).forEach(function (el) { if (!el.name || el.name === "company" || ((el.type === "radio" || el.type === "checkbox") && !el.checked)) return; d[el.name] = el.value.trim(); });
       d.landing = location.pathname;
       if (d.business) d.message = "Business: " + d.business + (d.message ? " | " + d.message : "");
-      d.phone_normalised = "+" + normalisePhone(d.phone);
+      d.phone_normalised = d.phone ? "+" + normalisePhone(d.phone) : "";
       d.form = form.getAttribute("data-src");
-      try { waWin = window.open("about:blank", "_blank"); } catch (e) { waWin = null; }   // opened inside the click so popup blockers allow it
+      if (wantsWA()) { try { waWin = window.open("about:blank", "_blank"); } catch (e) { waWin = null; } }   // opened inside the click so popup blockers allow it
       busy = true; btn.disabled = true; var label = $("span", btn), old = label.textContent; label.textContent = "Sending...";
 
       if (!CONFIG.FORM_ENDPOINT) { busy = false; btn.disabled = false; label.textContent = old; success(d, "whatsapp"); return; }

@@ -303,9 +303,9 @@ body.is-loading .grain{animation:none}
 .sgrid .cell:nth-child(odd){grid-column:2}.sgrid .cell:nth-child(even){grid-column:3}
 .sgrid .cell .top{display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .sgrid .cell .num{width:34px;height:34px;display:grid;place-items:center;background:var(--warm-white);border-radius:6px;font-size:13px;transition:background .4s,color .4s}
-.sgrid .cell h4{font-size:clamp(1.3rem,1.9vw,1.9rem);letter-spacing:-.04em;line-height:1.02;font-weight:700;margin-bottom:12px;transition:color .4s}
+.sgrid .cell h3{font-size:clamp(1.3rem,1.9vw,1.9rem);letter-spacing:-.04em;line-height:1.02;font-weight:700;margin-bottom:12px;transition:color .4s}
 .sgrid .cell p{color:var(--muted);font-size:14px;max-width:34ch;transition:color .4s}
-.sgrid .cell.is-on h4{color:var(--ivory)}.sgrid .cell.is-on p{color:rgba(246,242,234,.7)}.sgrid .cell.is-on .num{background:var(--gold);color:var(--navy)}.sgrid .cell.is-on .top{color:var(--ivory)}
+.sgrid .cell.is-on h3{color:var(--ivory)}.sgrid .cell.is-on p{color:rgba(246,242,234,.7)}.sgrid .cell.is-on .num{background:var(--gold);color:var(--navy)}.sgrid .cell.is-on .top{color:var(--ivory)}
 .sgrid .slider{position:absolute;background:var(--navy);z-index:0;left:0;top:0;width:0;height:0;pointer-events:none;transition:transform .7s var(--ease),width .7s var(--ease),height .7s var(--ease)}
 .sgrid .lead{grid-column:1;grid-row:1/3;padding:22px 0 0 clamp(10px,1.5vw,24px);border-top:1px solid var(--line);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 
@@ -444,3 +444,17 @@ h1,h2,h3,h4,.lead,blockquote,.stmt,.tagline{text-wrap:balance}p{text-wrap:pretty
 @media (max-width:900px),(hover:none){.grain{display:none}.nav{backdrop-filter:none;-webkit-backdrop-filter:none}}
 /* never let a decorative element widen the page on phones (overflow-x:clip keeps sticky + scroll triggers intact) */
 html,body,main{overflow-x:clip;max-width:100%}
+
+/* ---------- client logo marquee ---------- */
+.clients{position:relative;padding:clamp(56px,8vw,112px) 0 clamp(48px,7vw,96px);background:var(--ivory)}
+.clients-hd{display:grid;gap:18px;margin-bottom:clamp(32px,5vw,64px)}
+.clients-hd h2{font-size:clamp(1.5rem,2.6vw,2.4rem);line-height:1.1;letter-spacing:-.03em;font-weight:500;max-width:24ch}
+.cmq{display:flex;overflow:hidden;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.cmq-track{display:flex;align-items:center;flex:none;gap:clamp(48px,6vw,96px);padding:clamp(28px,3.4vw,44px) clamp(24px,3vw,48px);margin:0;list-style:none;animation:cmq 60s linear infinite}
+.cmq li{flex:none;display:flex}
+.cmq a{display:flex;align-items:center;min-height:44px}
+.cmq img{height:var(--h);width:auto;opacity:.62;transition:opacity .3s ease}
+@keyframes cmq{to{transform:translateX(-100%)}}
+@media (hover:hover){.cmq:hover .cmq-track{animation-play-state:paused}.cmq a:hover img{opacity:1}}
+@media (max-width:900px){.cmq img{height:calc(var(--h)*.72)}.cmq-track{animation-duration:45s}}
+@media (prefers-reduced-motion:reduce){.cmq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.cmq-track{animation:none}.cmq-track[aria-hidden]{display:none}}

@@ -8,8 +8,9 @@
   var host = function (u) { return u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""); };
 
   function fill(p, root) {
+    var cs = $("[data-r=case]", root); if (cs) { cs.hidden = !p.cs; if (p.cs) cs.href = p.k + "/"; }
     var off = p.s === "offline", soon = p.s === "soon";
-    $("[data-r=img]", root).src = "../assets/portfolio/" + p.k + ".jpg"; $("[data-r=img]", root).alt = p.n + " website preview";
+    $("[data-r=img]", root).src = "../assets/portfolio/" + p.k + ".webp"; $("[data-r=img]", root).alt = p.n + " website preview";
     $("[data-r=url]", root).textContent = host(p.u);
     $("[data-r=cat]", root).textContent = p.c + " / " + p.t;
     $("[data-r=year]", root).textContent = p.y ? p.y : (off ? "Site offline" : soon ? "Coming soon" : "Live site");
@@ -21,7 +22,7 @@
     else { v.href = p.u; v.removeAttribute("aria-disabled"); v.classList.remove("dis"); v.firstChild.nodeValue = "Visit live site "; il.href = p.u; }
   }
   var panel = $("#pfpanel");
-  [["pfimg", "img"], ["pfurl", "url"], ["pfcat", "cat"], ["pfyear", "year"], ["pfname", "name"], ["pfdesc", "desc"], ["pfhl", "hl"], ["pfchips", "chips"], ["pfvisit", "visit"], ["pfimglink", "imglink"]].forEach(function (a) { var el = $("#" + a[0]); if (el) el.setAttribute("data-r", a[1]); });
+  [["pfimg", "img"], ["pfurl", "url"], ["pfcat", "cat"], ["pfyear", "year"], ["pfname", "name"], ["pfdesc", "desc"], ["pfhl", "hl"], ["pfchips", "chips"], ["pfvisit", "visit"], ["pfimglink", "imglink"], ["pfcase", "case"]].forEach(function (a) { var el = $("#" + a[0]); if (el) el.setAttribute("data-r", a[1]); });
 
   function visible() { return cards.filter(function (c) { return !c.parentNode.hidden; }); }
   function select(i, scroll) {
@@ -34,7 +35,7 @@
   function apply() {
     var term = q.value.trim().toLowerCase(), n = 0;
     cards.forEach(function (c) {
-      var ok = (filter === "all" || c.getAttribute("data-cat") === filter) && (!term || (c.getAttribute("data-name") + " " + c.getAttribute("data-tags")).indexOf(term) >= 0);
+      var ok = (filter === "all" || (filter === "cs" ? c.hasAttribute("data-cs") : c.getAttribute("data-cat") === filter)) && (!term || (c.getAttribute("data-name") + " " + c.getAttribute("data-tags")).indexOf(term) >= 0);
       c.parentNode.hidden = !ok; if (ok) n++;
     });
     cnt.textContent = "Showing " + n + " of " + cards.length + " projects"; empty.hidden = n > 0; panel.style.visibility = n ? "" : "hidden";
