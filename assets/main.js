@@ -206,8 +206,8 @@
     }
   }
 
-  /* hero scroll motion */
-  if (!CALM) {
+  /* hero scroll motion (plays for everyone) */
+  {
 
     gsap.to("#orbit", { yPercent: 8, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
     gsap.to(word, { yPercent: 14, opacity: 0.4, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });

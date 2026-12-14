@@ -8,4 +8,6 @@ const foot=logo.split('id="mn"').join('id="mf"').split('url(#mn)').join('url(#mf
 const quote=(s)=>{let o='';for(const b of Buffer.from(s,'utf8')){const c=String.fromCharCode(b);o+=/[A-Za-z0-9_.\-~\/:=() ,;]/.test(c)&&b<128?c:'%'+b.toString(16).toUpperCase().padStart(2,'0');}return o;};
 let html=fs.readFileSync(path.join(r,'index.src.html'),'utf8').split('{{NAVLOGO}}').join(logo).split('{{FOOTLOGO}}').join(foot);
 html=html.replace(/url\(icons\/([a-z]+\.svg)\)/g,(_,f)=>"url('data:image/svg+xml,"+quote(fs.readFileSync(path.join(r,'assets/icons',f),'utf8').trim())+"')");
+// concept dashboards (HTML/CSS) from _tools/dash.js: {{DASH:bi}} etc.
+const D=require(path.join(r,'_tools/dash.js'));html=html.replace(/\{\{DASH:([a-z]+)\}\}/g,(_,k)=>D[k]({}));
 fs.writeFileSync(path.join(r,'index.html'),html);console.log('built',html.length);

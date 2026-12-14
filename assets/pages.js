@@ -1,7 +1,7 @@
 /* About + Contact: count-up numbers, live Surat clock, service pre-select from ?service=slug. No dependencies. */
 (function () {
   "use strict";
-  var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rm = false; // brand motion always plays, Reduce Motion included
   var band = document.querySelector(".pg-band");
   function run(el) {
     var to = +el.getAttribute("data-count"), suf = el.getAttribute("data-suffix") || "", plain = el.hasAttribute("data-plain");

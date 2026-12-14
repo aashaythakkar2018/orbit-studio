@@ -22,7 +22,7 @@
       c.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   });
-  var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rm = false; // brand motion always plays, Reduce Motion included
   function draw(card) {
     if (rm || !card.animate) return;
     Array.prototype.forEach.call(card.querySelectorAll("svg rect, svg circle, svg path"), function (el, i) {

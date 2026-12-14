@@ -177,4 +177,3 @@
   .dx-top b{font-size:15px}
 }
 
-@media (prefers-reduced-motion:reduce){.dx-wires path,.dx-live i{animation:none}}

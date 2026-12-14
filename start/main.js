@@ -50,7 +50,7 @@
       "@media (hover:hover){.ck-yes:hover{background:#e0b468}.ck-no:hover{border-color:#F6F2EA}}" +
       ".ck button:focus-visible,.ck a:focus-visible{outline:2px solid #D2A14F;outline-offset:3px}" +
       "@media (max-width:600px){.ck{left:12px;right:12px;bottom:12px;width:auto}}" +
-      "@media (prefers-reduced-motion:reduce){.ck{transition:none}}" +
+      
       ".ck-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:inherit;opacity:inherit}.ck-link:hover{text-decoration:underline}";
     document.head.appendChild(st);
   };
@@ -83,6 +83,8 @@
     btn.addEventListener("click", function () { showBanner(true); });
     try { var pc = getComputedStyle(priv); ["textTransform","letterSpacing","fontSize","fontWeight","fontFamily","color","lineHeight"].forEach(function (k) { btn.style[k] = pc[k]; }); } catch (e) {}
     var host = priv.parentElement && priv.parentElement.tagName === "LI" ? priv.parentElement : priv;
+    // sitting right next to the link: take its spacing too, so the two never crowd each other on phones
+    if (host === priv) try { var ps = getComputedStyle(priv); ["display","marginTop","marginBottom","paddingTop","paddingBottom"].forEach(function (k) { btn.style[k] = ps[k]; }); } catch (e) {}
     var holder = host === priv ? btn : document.createElement("li");
     if (holder !== btn) holder.appendChild(btn);
     var sep = host === priv && priv.nextSibling && priv.nextSibling.nodeType === 3 ? priv.nextSibling.cloneNode() : null;

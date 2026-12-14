@@ -98,7 +98,6 @@ fieldset.pg-pref{border:0;margin:0;padding:0;min-width:0}
   .pg-plist,.pg-svc-grid{grid-template-columns:1fr}
   .pg-letter::before{display:none}
 }
-@media (prefers-reduced-motion:reduce){.pg-band img{transform:none;transition:none}.pg-dot{animation:none}.pg-plist li::before,.pg-steps li::before{transition:none}}
 /* QA: gold on navy uses the bright brand gold; ghost button on the light page */
 .pg-where .label .tag,.pg-where .accent{color:var(--gold)}
 .pg-more .btn.ghost{color:var(--navy);border-color:rgba(9,45,63,.28)}

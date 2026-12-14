@@ -1,7 +1,7 @@
 /* Capability explorer: one open item at a time, stage follows; auto-advance (in view, pausable, off for Reduce Motion). */
 (function () {
   "use strict";
-  var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rm = false; // brand motion always plays, Reduce Motion included
   Array.prototype.forEach.call(document.querySelectorAll("[data-cx]"), function (cx) {
     var its = cx.querySelectorAll(".cx-it"), scenes = cx.querySelectorAll(".cx-scene"), btns = cx.querySelectorAll(".cx-btn");
     var count = cx.querySelector(".cx-count b"), stage = cx.querySelector(".cx-stage"), pause = cx.querySelector(".cx-pause");

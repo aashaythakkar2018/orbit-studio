@@ -94,9 +94,6 @@ body.sd-open .sh-logo img{filter:brightness(0) invert(1)}
 .concept-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .dark .concept-tag{background:transparent;border-color:var(--line-dark);color:rgba(246,242,234,.7)}
 
-@media (prefers-reduced-motion:reduce){
-  .sd,.sd-nav>a,.sd-acc,.sh-mega,.sh-link::after{transition:none!important}
-}
 
 /* portfolio (Phase 4): case-study badge on cards; hidden buttons stay hidden */
 .btn[hidden]{display:none}
